@@ -1,0 +1,212 @@
+/* Reset local para consistencia */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* Adaptación a viewports móviles con barras dinámicas */
+    background-color: #050505;
+    /* Fondo negro puro para contraste absoluto */
+    color: #ffffff;
+    /* Texto principal blanco */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+    /* Límite óptimo para mantener el foco visual */
+    gap: 3.5rem;
+    text-align: center;
+}
+
+/* Contenedor de la palabra */
+.word-display-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: #8f8f8f;
+    /* Gris medio para jerarquía visual secundaria */
+    font-weight: 600;
+}
+
+.word-to-defeat {
+    font-size: clamp(3.2rem, 12vw, 5.5rem);
+    /* Escalado fluido según tamaño de pantalla */
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    word-break: break-word;
+}
+
+/* Formulario e inputs */
+.input-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1.25rem;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 1.125rem 1.5rem;
+    font-size: 1.25rem;
+    font-family: inherit;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #121212;
+    /* Fondo del input muy oscuro */
+    border: 2px solid #2a2a2a;
+    /* Borde oscuro de contraste medio */
+    border-radius: 12px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Enfoque del input - Contraste absoluto */
+input[type="text"]:focus {
+    border-color: #ffffff;
+    /* Borde blanco para indicar foco inequívoco */
+    background-color: #1a1a1a;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+    /* Halo blanco sutil de retroalimentación */
+}
+
+input[type="text"]::placeholder {
+    color: #555555;
+    font-weight: 400;
+}
+
+/* Botón de Enviar */
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1.125rem 1.5rem;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: 700;
+    color: #000000;
+    /* Contraste absoluto del texto negro sobre fondo blanco */
+    background-color: #ffffff;
+    /* Botón blanco puro */
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.submit-btn:hover {
+    background-color: #e6e6e6;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+.btn-icon {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.submit-btn:hover .btn-icon {
+    transform: translateX(4px);
+    /* Micro-interacción interactiva en hover */
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptación responsive para pantallas más grandes (Desktop/Tablet) */
+@media (min-width: 768px) {
+    .game-content {
+        max-width: 520px;
+        gap: 4rem;
+    }
+
+    .word-to-defeat {
+        font-size: 6rem;
+    }
+
+    .input-form {
+        flex-direction: row;
+        /* Posiciona el input y el botón en línea en resoluciones de escritorio */
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .input-wrapper {
+        flex: 1;
+    }
+
+    input[type="text"] {
+        text-align: left;
+        /* Alineado natural para lectura horizontal en desktop */
+    }
+
+    .submit-btn {
+        width: auto;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
