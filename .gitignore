@@ -26,7 +26,6 @@ coverage
 *.suo
 *.ntvs*
 *.njsproj
-*.sln
 *.sw?
 
 *.tsbuildinfo
@@ -42,3 +41,24 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# =========================
+# .NET / C# Backend
+# =========================
+
+# Carpetas de compilación y binarios (¡Crítico!)
+[Bb]in/
+[Oo]bj/
+
+# Configuraciones locales de Visual Studio / Entorno
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos de publicación
+PublishProfiles/
+*.Publish.xml
+
+# Configuraciones locales de desarrollo (Seguridad)
+appsettings.Development.json
